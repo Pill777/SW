@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>솜</title>
+<meta name="claude:search" content="모두가 잠든 나라를 여행하는 캐릭터챗 「솜」의 소개 사이트. 노을 진 갈림길의 이정표에서 세계관, 원자로, 숲, 바다, 도시를 누르면 장소 설명과 그곳의 캐릭터가 나온다. 솜뭉치 글자 제목, 웹툰풍 그림, 지역마다 미니게임이 하나씩 있고, 넷을 깨면 단말기에 불이 켜지며, 켜고 끄는 배경 음악이 있다.">
+<meta name="description" content="모두가 잠든 나라에 깨어 있는 당신이 들어왔어요. 캐릭터챗 「솜」 소개.">
+<meta property="og:title" content="솜">
+<meta property="og:description" content="모두가 잠든 나라에 깨어 있는 당신이 들어왔어요.">
+<meta property="og:image" content="https://raw.githubusercontent.com/Pill777/SW/main/intro/banner-som.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Nanum+Gothic+Coding:wght@400;700&family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="world">
+
+<header id="hero">
+  <div id="scene">
+    <img src="img/hero.webp" width="1216" height="832" alt="노을 진 갈림길. 녹슨 이정표 너머로 멈춘 버스가 서 있다">
+    <div id="air" aria-hidden="true"></div>
+    <svg id="signs" viewBox="0 0 1216 832" role="group" aria-label="이정표"></svg>
+  </div>
+  <h1><img src="img/som.webp" width="630" height="711" alt="솜"></h1>
+  <div id="pitch">
+    <p>모두가 잠든 나라에<br>깨어 있는 당신이 들어왔어요.</p>
+    <button id="pick" type="button">
+      <svg viewBox="0 0 64 92" width="46" height="66" aria-hidden="true"><path d="M44 2v16" stroke="#23271f" stroke-width="6" stroke-linecap="round"/><rect x="5" y="13" width="54" height="76" rx="8" fill="#4b5148" stroke="#23271f" stroke-width="4"/><path d="M11 19h42v4H11z" fill="#6b7266"/><rect x="12" y="25" width="40" height="34" rx="2" fill="#0f2a1c"/><path class="blink" d="M17 33h22M17 40h28M17 47h16" stroke="#8dffb0" stroke-width="3"/><path d="M52 25 38 36l5 6-13 17" fill="none" stroke="#dfe8dd" stroke-width="1.6"/><g fill="#23271f"><circle cx="20" cy="69" r="4"/><circle cx="32" cy="69" r="4"/><circle cx="44" cy="69" r="4"/><circle cx="20" cy="79" r="4"/><circle cx="32" cy="79" r="4"/></g><circle cx="44" cy="79" r="4" fill="#e8452c"/></svg>
+      <span>떨어진 단말기 줍기</span>
+    </button>
+  </div>
+</header>
+
+<nav id="bar" aria-label="장소 고르기">
+  <div id="tabs"></div>
+  <div id="snd">
+    <button id="sound" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="currentColor"/><circle cx="17.5" cy="16" r="3" fill="currentColor"/><path class="slash" d="M3 3l18 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>BGM 켜기</span>
+    </button>
+  </div>
+</nav>
+
+<main id="view" tabindex="-1"></main>
+
+<footer>
+  <div id="trace"></div>
+  <p class="go"><b>어느 길로 갈까요?</b><a href="https://crack.wrtn.ai" target="_blank" rel="noopener">크랙에서 「솜」 만나기</a></p>
+  <p class="fine">등장하는 사람은 모두 성인이에요. 유자는 개, 몽몽은 하얀물질이에요.</p>
+</footer>
+
+<dialog id="term" aria-label="단말기">
+  <div class="case">
+    <div class="screen" id="screen"></div>
+    <button type="button" id="off">화면 끄기</button>
+  </div>
+</dialog>
+<dialog id="ask" aria-labelledby="askT">
+  <form method="dialog"><h2 id="askT">잠깐, 비밀이에요!</h2>
+  <p>여기는 <b>비밀 캐릭터</b>와 관련이 있어요. 미리 보면 직접 찾아내는 재미가 줄어들 수 있어요. 그래도 볼까요?</p>
+  <div class="acts"><button class="btn" value="no" autofocus>안 볼래요</button><button class="btn" value="yes">볼래요</button></div></form>
+</dialog>
+<div id="lids" aria-hidden="true"><i></i><i></i><b>…자면 안 돼요!</b></div>
+
+<script src="data.js"></script>
+<script src="sound.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
